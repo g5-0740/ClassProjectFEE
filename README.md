@@ -10,15 +10,14 @@ An interactive image carousel built using React.js and the Swiper library. It su
 
 **Technologies:** React.js, Swiper, CSS.
 
-![Carousel Application](./Carousel.jpg)
+![Carousel Application](./ClassProjects/Carousel.jpg)
 
 ### 2. MoviesApp – Movie Browsing Application
 
 A movie browsing application that fetches movie information from the TMDB API. It includes movie search with debouncing, Axios API requests and infinite scrolling to load additional movies.
 
 **Technologies:** React.js, Axios, TMDB API, CSS.
-
-![Movie Application](./MovieApp.png)
+![Movie Application](./ClassProjects/MovieApp.png)
 
 ### 3. StudentsApp – Student Record Management System
 

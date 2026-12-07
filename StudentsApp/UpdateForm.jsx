@@ -1,114 +1,117 @@
-import {useState,useEffect} from "react";
-import {useParams,useNavigate} from "react-router-dom";
-import{useStudentStore} from "./useStudentStore";
 
-export function UpdateForm(){
-    const{id}=useParams();//Grabs the ID from the URL route
-    const navigate=useNavigate();
-    const{students,updateRecord,isLoading}=useStudentStore();
+import React, { useState, useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useStudentStore } from "./useStudentStore";
 
-    const[formData,setFormData]=useState({
-        roll_number:"",
-        name:"",
-        section:"",
-        marks:"",
-    });
+export function UpdateForm() {
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-    useEffect(()=>{
-        const currentStudent=students.find((s)=> String(s.id)===String(id));
-        if(currentStudent){
-            setFormData({
-                roll_number:currentStudent.roll_number,
-                name:currentStudent.name,
-                section:currentStudent.section,
-                marks:currentStudent.marks,
-            });
-        }
-    },[id,students]);
+  const { students, updateRecord, isLoading } = useStudentStore();
 
+  const [formData, setFormData] = useState({
+    roll_number: "",
+    name: "",
+    section: "",
+    marks: "",
+  });
 
-    const handleChange=(e)=>{
-        const {name,value}=e.target;
-        setFormData((prev)=>({...prev,[name]:value}));
-    };
-
-    const handleSubmit=async(e)=>{
-        e.preventDefault();
-        const updatedData={...formData,marks:Number(formData.marks)};
-
-        await updateRecord(id,updatedData);
-        navigate("/login");
-    };
-
-    return(
-        <div
-        className="hf fyc p3 bg71"
-        style={{
-            position:"fixed",
-            top:"0",
-            left:"0",
-            width:"100%",
-        }}
-        >
-            <h2>Update Record</h2>
-            <form
-            onSubmit={handleSubmit}
-            className="bg70 p4 br2"
-            style={{width:"275px"}}
-            >
-                <button
-                type="button"
-                className="bg31"
-                onClick={()=>navigate("/students")}
-                style={{marginLeft:"auto",display:"block"}}
-                >
-                    Cancel
-                </button>
-                <div className="form-group">
-                    <label>Roll Number</label>
-                    <input
-                    type="text"
-                    name="roll number"
-                    value={formData.roll_number}
-                    onChange={handleChange}
-                    required
-                    />
-                </div>
-
-                <div>
-                    <label>Section</label>
-                    <input
-                    type="text"
-                    name="section"
-                    value={formData.section}
-                    onChange={handleChange}
-                    required
-                    />
-                </div>
-                <div>
-                    <label>Name</label>
-                    <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    />
-                </div>
-                <div>
-                    <label>Marks</label>
-                    <input
-                    type="number"
-                    name="marks"
-                    value={formData.marks}
-                    onChange={handleChange}
-                    required
-                    />
-                </div>
-                <button type="submit" disabled={isLoading} className="bg50 mt2">
-                    {isLoading?"Updating...":"Update Record"}
-                </button>
-            </form>
-        </div>
+  useEffect(() => {
+    const currentStudent = students.find(
+      (student) => String(student.id) === String(id)
     );
+
+    if (currentStudent) {
+      setFormData({
+        roll_number: currentStudent.roll_number,
+        name: currentStudent.name,
+        section: currentStudent.section,
+        marks: currentStudent.marks,
+      });
+    }
+  }, [id, students]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      await updateRecord(id, {
+        ...formData,
+        marks: Number(formData.marks),
+      });
+      navigate("/students");
+    } catch (error) {
+      console.error("Unable to update student:", error);
+    }
+  };
+
+  return (
+    <div className="student-form-page">
+      <h2>Update Student Record</h2>
+
+      <form onSubmit={handleSubmit} className="student-form-card">
+        <div>
+          <label>Roll Number</label>
+          <input
+            name="roll_number"
+            value={formData.roll_number}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div>
+          <label>Section</label>
+          <input
+            name="section"
+            value={formData.section}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div>
+          <label>Name</label>
+          <input
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        <div>
+          <label>Marks</label>
+          <input
+            type="number"
+            name="marks"
+            value={formData.marks}
+            onChange={handleChange}
+            min="0"
+            required
+          />
+        </div>
+
+        <div className="student-form-buttons">
+          <button
+            type="button"
+            className="form-cancel-btn"
+            onClick={() => navigate("/students")}
+          >
+            Cancel
+          </button>
+
+          <button type="submit" className="form-submit-btn" disabled={isLoading}>
+            {isLoading ? "Updating..." : "Update Record"}
+          </button>
+        </div>
+      </form>
+    </div>
+  );
 }
+

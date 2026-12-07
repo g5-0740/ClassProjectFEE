@@ -1,3 +1,4 @@
+import React from "react";
 import imgUrl from "./images/ceomindset.jpg";
 import { useNavigate } from "react-router-dom";
 

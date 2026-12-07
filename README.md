@@ -24,6 +24,9 @@ A movie browsing application that fetches movie information from the TMDB API. I
 A student management application designed to support authentication and CRUD operations (Create, Read, Update and Delete) for student records.
 
 **Technologies:** React.js, Supabase, Zustand, React Router, React Toastify, CSS.
+![StudentApp Home Page](ClassProjects/StudentApp1.png)
+
+![Add Student Record](ClassProjects/StudentApp2.png)
 
 ## Key Concepts Practised
 
